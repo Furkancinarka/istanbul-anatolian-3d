@@ -23,7 +23,7 @@ else:
             reproject(src,o,src_transform=d.transform,src_crs=d.crs,dst_transform=tf,dst_crs=CRS,resampling=Resampling.cubic,num_threads=4,src_nodata=0,dst_nodata=0)
         return o
     b=what
-    p,q=warp(f'PF_{b}.tif'),warp(f'QF_{b}.tif')
+    p,q=warp(f'PF_{b}_w.tif'),warp(f'QF_{b}.tif')
     vp,vq=(p.min(0)>0),(q.min(0)>0); ov=vp&vq
     print(b,'overlap',ov.mean(),'uncovered',(~(vp|vq)).mean())
     z=np.load(os.path.join(WORK,'dem10.npy')); z=(z[:-1,:-1]+z[1:,1:])/2; land=ov&(z>8); del z

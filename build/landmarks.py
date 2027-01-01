@@ -101,6 +101,25 @@ p=named('Hidiv Kasrı'); c_=corners(p,8)[np.argmax(corners(p,8)[:,1])]; tower(*c
 i=[k for k,n in enumerate(B['name']) if n and 'Saracoğlu' in n and B['g'][k].area>15000][0]     # stadium: corner pylons with floodlights
 for q in corners(B['g'][i],5):
     g=float(zat(*q)); beam([*q,g-2],[*q,g+46],1.6,STEEL,4,8,1.1); bx_=lambda d:[q[0]+d,q[1],g+46]; beam([q[0]-6,q[1],g+44],[q[0]+6,q[1],g+44],1.5,(232,234,236),4,4)
+# --- the great mosques are built by monuments.py; only their places are noted here
+import historic as HI
+Cn=shapely.get_coordinates(shapely.centroid(B['g']))
+json.dump([[float(v) for v in Cn[i]] for i,n in enumerate(B['name']) if n and HI.great(n,Cn[i])],open(os.path.join(WORK,'great.json'),'w'))
+def put(lon,lat): return tt.transform(lon,lat)
+x,y=named('Galata Kulesi').centroid.coords[0]; g=float(zat(x,y)); SB=(196,178,146)          # Galata Tower: 62.6 m to the tip, 16.5 m across
+lathe(M,x,y,g-2,[(8.6,0),(8.25,10),(8.2,38),(8.7,38.6),(8.7,39.6),(8.0,39.6),(7.9,44.5),(8.6,45),(8.6,46.2),(6.9,46.2),(6.9,50.5)],SB,2,28); lathe(M,x,y,g-2,[(7.6,50.5),(4.2,56.5),(.5,62.6),(.12,64.6)],(92,106,116),4,28)
+for zz,nw in((14,8),(22,8),(30,8),(41,14),(47.2,14)):
+    for k in range(nw):
+        t=2*np.pi*k/nw; r=7.02 if zz>46 else 8.28; d_=np.array([np.cos(t),np.sin(t)]); q=np.array([x,y])+d_*r; w_=np.array([-d_[1],d_[0]])*(.55 if zz>40 else .35); h_=2.3 if zz>40 else 1.5; M.face([[*(q-w_),g+zz-2],[*(q+w_),g+zz-2],[*(q+w_),g+zz-2+h_],[*(q-w_),g+zz-2+h_]],(50,48,46),2)
+x,y=named('Beyazıt Kulesi Anıt Müzesi').centroid.coords[0]; g=float(zat(x,y)); lathe(M,x,y,g-2,[(6.2,0),(6.2,8),(4.6,11),(4.0,50),(5.4,53),(5.4,58.5),(4.5,58.5),(4.5,64),(3.9,64),(3.9,69),(3.3,69),(3.3,74)],(216,210,196),2,16); lathe(M,x,y,g-2,[(3.6,74),(.4,80),(.1,87)],LEAD,4,16)
+def ob(x,y,w,w1,h,col,pl=2.5):
+    g=float(zat(x,y)); R=lambda s,z:[[x-s,y-s,g+z],[x+s,y-s,g+z],[x+s,y+s,g+z],[x-s,y+s,g+z]]
+    for s0,z0,s1,z1,c in((w*1.5,-1,w*1.5,pl,(206,200,188)),(w,pl,w1,h*.94,col),(w1,h*.94,.05,h,col)):
+        a_,b_=R(s0,z0),R(s1,z1)
+        for j in range(4): M.face([a_[j],a_[(j+1)%4],b_[(j+1)%4],b_[j]],c,2)
+        if z0<0: M.face(R(s1,z1),c,2)
+ob(-35734,745,1.25,.95,25,(200,172,150),5.5); ob(-35774,679,1.7,1.5,31,(176,160,136),3); ob(-35754,712,.35,.3,6.5,(96,112,98),.6)     # Theodosius' obelisk, walled obelisk, serpent column
+x,y=put(28.97113,41.00869); g=float(zat(x,y)); lathe(M,x,y,g-1,[(3.2,0),(3.2,9),(1.75,10),(1.7,16),(1.85,16.3),(1.7,16.6),(1.65,23),(1.8,23.3),(1.6,23.6),(1.55,31),(2.1,31.5),(2.1,35)],(128,84,74),2,14)   # Column of Constantine
 v=np.vstack(M.v); V=np.zeros(len(v),[('p','<f4',3),('n','i1',4),('c','u1',4)]); V['p']=v[:,:3]; V['n'][:,:3]=np.round(v[:,4:7]*127); V['n'][:,3]=v[:,3]; V['c'][:,:3]=np.clip(v[:,7:10],0,255); I=np.concatenate(M.i).astype('<u4')
 open(os.path.join(OUT,'landmarks.bin.gz'),'wb').write(gzip.compress(struct.pack('<II',len(V),len(I))+V.tobytes()+I.tobytes())); print('landmark tris',len(I)//3)
 # --- overview: 40 m heights and 10 m colour for the whole area

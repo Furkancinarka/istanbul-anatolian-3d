@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Istanbul: the Anatolian side in 3D</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Istanbul in 3D, 1:1</title>
 <style>
 :root{--ink:#f3efe6;--mut:#b9b6ad;--pan:rgba(17,26,32,.78);--line:rgba(243,239,230,.16);--acc:#e9a26b}
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#16222a;color:var(--ink);font:14px/1.45 "Segoe UI",system-ui,sans-serif}
@@ -10,7 +10,7 @@ canvas{position:fixed;inset:0;display:block;outline:none;touch-action:none}
 #side{left:16px;top:16px;width:236px}h1{font-size:16px;margin:0 0 2px;font-weight:600}#side p{margin:0 0 10px;color:var(--mut);font-size:12px}
 label{display:flex;justify-content:space-between;margin:10px 0 4px;font-size:12px;color:var(--mut)}label b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
 select,input[type=range]{width:100%}select{background:#22313a;color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:6px 8px;font:inherit}input[type=range]{accent-color:var(--acc);margin:0}
-.row{display:flex;gap:14px;margin-top:12px}.row label{margin:0;gap:6px;justify-content:flex-start;align-items:center;color:var(--ink);cursor:pointer}.row input{accent-color:var(--acc)}
+.row{display:flex;gap:14px;margin-top:12px;flex-wrap:wrap;row-gap:4px}.row label{margin:0;gap:6px;justify-content:flex-start;align-items:center;color:var(--ink);cursor:pointer}.row input{accent-color:var(--acc)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 #hud{left:16px;bottom:16px;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}#hud b{color:var(--ink);font-weight:500}
 #keys{right:16px;bottom:16px;font-size:12px;color:var(--mut);max-width:300px}#keys b{color:var(--ink);font-weight:500}
@@ -20,15 +20,15 @@ select,input[type=range]{width:100%}select{background:#22313a;color:var(--ink);b
 #ride{display:none;left:50%;bottom:16px;transform:translateX(-50%);text-align:center;min-width:240px;padding:8px 18px 10px}.ride #ride{display:block}#spd{font-size:34px;line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums}#spd small{font-size:14px;font-weight:400;color:var(--mut)}#st{color:var(--mut);font-size:13px;min-height:19px}#st b{color:#ffb28a}
 body.clean .pan:not(#ride),body.clean #cred,body.clean #lab{display:none}
 @media(max-width:700px){#keys{display:none}#side{width:200px}}
-</style><script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script></head><body>
+.row label{white-space:nowrap}#slow{position:fixed;left:50%;top:14px;transform:translateX(-50%);max-width:430px;font-size:13px;z-index:5}#slow[hidden],.clean #slow{display:none}#slow button{margin-left:8px;width:auto;padding:3px 10px}</style><script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script></head><body>
 <canvas id="c" tabindex="0" aria-label="3D view"></canvas><div id="lab"></div>
-<div id="side" class="pan"><h1>Anatolian side, 1:1</h1><p id="cnt">14 districts, one unit is one metre</p>
+<div id="side" class="pan"><h1>Istanbul, 1:1</h1><p id="cnt">Anatolian side and the old city, 17 districts, one unit is one metre</p>
 <div id="mode" role="group" aria-label="How to move"><button data-m="" aria-pressed="true">Look</button><button data-m="car" aria-pressed="false">Drive</button><button data-m="plane" aria-pressed="false">Fly</button></div>
 <label for="go">Go to</label><select id="go"></select>
 <label for="tod">Time of day <b id="todv"></b></label><input id="tod" type="range" min="4.5" max="23" step="0.05" value="17.4">
 <label for="fov">Field of view <b id="fovv"></b></label><input id="fov" type="range" min="25" max="85" step="1" value="58">
-<div class="row"><label><input type="checkbox" id="tl" checked>Labels</label><label><input type="checkbox" id="tt" checked>Trees</label><label><input type="checkbox" id="ts" checked>Shadows</label></div></div>
-<div id="hud" class="pan"></div><div id="ride" class="pan"><div id="spd"></div><div id="st"></div></div>
+<div class="row"><label><input type="checkbox" id="tl" checked>Labels</label><label><input type="checkbox" id="tt" checked>Trees</label><label><input type="checkbox" id="ts" checked>Shadows</label><label><input type="checkbox" id="tb" checked>Motion blur</label></div></div>
+<div id="hud" class="pan"></div><div id="slow" class="pan" hidden>This browser is using the slower graphics chip, so the picture is softer. Open <b>Start Istanbul 3D.bat</b> to use the fast one. <button onclick="this.parentNode.hidden=true">Close</button></div><div id="ride" class="pan"><div id="spd"></div><div id="st"></div></div>
 <div id="keys" class="pan"><b>Drag</b> look &nbsp; <b>W A S D</b> move &nbsp; <b>E / Q</b> up, down<br><b>Shift</b> faster &nbsp; <b>Wheel</b> fly forward, back<br><b>Double-click</b> fly to a point &nbsp; <b>H</b> hide panels</div>
 <div id="cred">Buildings, roads: © OpenStreetMap contributors, Microsoft, Overture Maps (ODbL). Heights: GlobalBuildingAtlas, TUM (CC BY-NC 4.0), recalibrated. Facades: street photos by burakonder and p20r4h08zu8 on Panoramax (CC BY-SA 4.0). Terrain: GEDTM30, OpenGeoHub (CC BY 4.0). Colour: contains modified Copernicus Sentinel data 2026.</div>
 <div id="load"><div>Loading Istanbul</div><i><u id="bar"></u></i></div>

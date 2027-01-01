@@ -8,7 +8,7 @@ CRS='+proj=tmerc +lat_0=41.0 +lon_0=29.4 +k=1 +x_0=0 +y_0=0 +datum=WGS84 +units=
 def tr(src=4326):
     from pyproj import Transformer
     return Transformer.from_crs(src,CRS,always_xy=True)
-X0,Y0,X1,Y1=-38000,-26000,48000,28000   # local metres
+X0,Y0,X1,Y1=-42000,-26000,48000,28000   # local metres
 T=2000                                    # tile size
 NX,NY=(X1-X0)//T,(Y1-Y0)//T
 G=10                                      # terrain grid step

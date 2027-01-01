@@ -9,9 +9,9 @@ def loc(g,p=P4): return shapely.transform(g,lambda c:np.column_stack(p.transform
 def rd(n,cols): return pq.read_table(os.path.join(RAW,'overture',n+'.parquet'),columns=cols)
 def geo(tb): return loc(shapely.from_wkb(tb['geometry'].to_numpy(zero_copy_only=False)))
 nm=lambda x:(x or {}).get('primary') if x else None
-# --- Anatolian-side districts
+# --- Anatolian-side districts, and the old city across the water
 D=rd('division_area',['names','geometry','is_land']); dn=[nm(x) for x in D['names'].to_pylist()]; dg=geo(D)
-WANT=['Adalar','Ataşehir','Beykoz','Çekmeköy','Kadıköy','Kartal','Maltepe','Pendik','Sancaktepe','Sultanbeyli','Şile','Tuzla','Ümraniye','Üsküdar']
+WANT=['Adalar','Ataşehir','Beykoz','Çekmeköy','Kadıköy','Kartal','Maltepe','Pendik','Sancaktepe','Sultanbeyli','Şile','Tuzla','Ümraniye','Üsküdar','Fatih','Beyoğlu','Beşiktaş']
 dist={}
 for n,g in zip(dn,dg):
     if n in WANT: dist[n]=shapely.union(dist[n],g) if n in dist else g
@@ -29,7 +29,7 @@ gg=loc(np.array(polys,object),PM); log('footprints',len(ids),src,'with height',n
 # --- buildings
 C=['geometry','sources','height','num_floors','min_height','is_underground','class','subtype','roof_shape','facade_color','roof_color','has_parts','names','id']
 B=rd('building',C); g=shapely.make_valid(geo(B)); c=shapely.centroid(g); keep=shapely.intersects(asia_b,c)&(shapely.area(g)>6)
-idx=np.where(keep)[0]; B=B.take(idx); g=g[idx]; c=c[idx]; log('buildings on Asian side',len(idx))
+idx=np.where(keep)[0]; B=B.take(idx); g=g[idx]; c=c[idx]; log('buildings in the area',len(idx))
 h=np.full(len(g),np.nan); how=np.zeros(len(g),'u1')
 rec=[(s[0]['record_id'] or '') if s and s[0]['dataset']=='OpenStreetMap' else '' for s in B['sources'].to_pylist()]
 for i,r in enumerate(rec):
